@@ -141,7 +141,7 @@
 
   <dialog class="store-dialog" id="store-dialog" aria-labelledby="store-title">
     <div class="dialog-head"><h2 id="store-title">Choose a store</h2><button type="button" class="close-store" aria-label="Close store chooser">×</button></div>
-    <p>Choose an official store for your device. Availability can vary by region.</p>
+    <p>Choose a store for your device and region. For India, select the India option.</p>
     <div class="store-links" id="store-links"></div>
   </dialog>
   <script>
@@ -159,7 +159,15 @@
         document.getElementById('store-title').textContent = game.name;
         const links = document.getElementById('store-links');
         links.replaceChildren();
-        [['Google Play',game.google],['Apple App Store',game.apple],['Microsoft Store',game.windows]].forEach(function(item) {
+        const options = tile.dataset.game === 'ff' ? [
+          ['Google Play (India)', 'https://play.google.com/store/apps/details?gl=IN&hl=en_IN&id=com.garena.game.ffi'],
+          ['Apple App Store (India)', 'https://apps.apple.com/in/app/free-fire-india/id6449933265'],
+          ['Google Play (other regions)', 'https://play.google.com/store/apps/details/Free%2BFire?hl=en&id=com.dts.freefireth'],
+          ['Apple App Store (other regions)', game.apple],
+          ['Microsoft Store', null],
+          ['Garena official website', 'https://ff.garena.com/en/']
+        ] : [['Google Play',game.google],['Apple App Store',game.apple],['Microsoft Store',game.windows]];
+        options.forEach(function(item) {
           const el = document.createElement(item[1] ? 'a' : 'div');
           el.className = item[1] ? 'store-link' : 'store-unavailable';
           if (item[1]) {
