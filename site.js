@@ -4,16 +4,7 @@
     {id:'ff', name:'Free Fire MAX', short:'FF MAX', platforms:['android','ios'], glow:'#9747d9',
       desc:'Fast-paced survival matches and squad play.', official:'https://ff.garena.com/en/',
       android:'https://play.google.com/store/apps/details?gl=IN&hl=en&id=com.dts.freefiremax',
-      ios:'https://apps.apple.com/us/app/free-fire-max/id1480516829'},
-    {id:'cod', name:'COD Mobile', short:'COD', platforms:['android','ios'], glow:'#6b3fc8',
-      desc:'Multiplayer matches and Battle Royale action.', official:'https://www.callofduty.com/mobile',
-      android:'https://play.google.com/store/apps/details?gl=IN&hl=en&id=com.activision.callofduty.shooter',
-      ios:'https://apps.apple.com/in/app/call-of-duty-mobile/id1287282214'},
-    {id:'rb', name:'Roblox', short:'RB', platforms:['android','ios','windows'], glow:'#ad50b9',
-      desc:'Explore creative experiences and play with friends.', official:'https://www.roblox.com/',
-      android:'https://play.google.com/store/apps/details?gl=IN&hl=en&id=com.roblox.client',
-      ios:'https://apps.apple.com/in/app/roblox/id431946152',
-      windows:'https://apps.microsoft.com/detail/9pmf91n3lz3m?hl=en-IN&gl=IN'}
+      ios:'https://apps.apple.com/us/app/free-fire-max/id1480516829'}
   ];
   const storageKey = 'drake-hub-favorites-v1';
   let favorites = [];
@@ -22,7 +13,6 @@
     if (Array.isArray(saved)) favorites = saved.filter(id => games.some(g => g.id === id));
   } catch (_) {}
   const grid = document.getElementById('game-grid');
-  const search = document.getElementById('search');
   let platform = 'all';
   const dashboard = document.body.dataset.page === 'dashboard.html';
   function link(label, url) {
@@ -32,10 +22,8 @@
   }
   function render() {
     if (!grid) return;
-    const query = (search ? search.value : '').trim().toLowerCase();
     const visible = games.filter(g => (!dashboard || favorites.includes(g.id))
-      && (platform === 'all' || g.platforms.includes(platform))
-      && g.name.toLowerCase().includes(query));
+      && (platform === 'all' || g.platforms.includes(platform)));
     grid.replaceChildren();
     visible.forEach(g => {
       const card = document.createElement('article'); card.className = 'card';
@@ -69,7 +57,6 @@
     const empty = document.getElementById('no-results');
     if (empty) empty.hidden = visible.length > 0;
   }
-  if (search) search.addEventListener('input',render);
   document.querySelectorAll('[data-platform]').forEach(button => button.addEventListener('click',() => {
     platform = button.dataset.platform;
     document.querySelectorAll('[data-platform]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
