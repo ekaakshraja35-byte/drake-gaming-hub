@@ -50,6 +50,41 @@
     @media(max-width:760px) { .hero { grid-template-columns:1fr; } .hero-copy { padding:28px 25px 0; } .scene { min-height:0; height:auto; max-height:300px; } .cards { grid-template-columns:1fr; } .about { grid-template-columns:1fr; } nav { gap:13px; font-size:13px; } .wrap { width:calc(100% - 28px); } .nav { min-height:64px; } }
     @media(max-width:420px) { .brand { font-size:14px; gap:7px; } .mark { width:34px; height:34px; } nav { gap:9px; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card { transition:none; } }
+  
+    /* Game gallery and store picker */
+    body { background: radial-gradient(ellipse at 90% 0%,#321151 0,transparent 32%), radial-gradient(ellipse at 0% 65%,#210d39 0,transparent 35%),#08060e; }
+    .topbar { position:sticky; top:0; z-index:5; backdrop-filter:blur(16px); background:#0c0913e8; }
+    .hero { box-shadow:0 0 42px #8b35ed26; }
+    .scene { filter:drop-shadow(0 0 14px #a855f733); }
+    .section { scroll-margin-top:86px; }
+    .section-head { margin-bottom:16px; }
+    .gallery-intro { color:var(--muted); margin:0 0 16px; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
+    button { font:inherit; }
+    .filter { cursor:pointer; color:var(--muted); border:1px solid var(--line); background:#151020; border-radius:999px; padding:7px 14px; font-size:13px; font-weight:700; }
+    .filter[aria-pressed="true"] { color:#10071b; background:var(--bright); border-color:var(--bright); box-shadow:0 0 16px #a855f74d; }
+    .game-tile { text-align:left; color:inherit; padding:0; background:linear-gradient(145deg,#211631,#100c19); border:1px solid #49315f; border-radius:15px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; width:100%; transition:transform .22s,border-color .22s,box-shadow .22s; }
+    .game-tile:hover,.game-tile:focus-visible { transform:translateY(-5px); border-color:#b96aff; box-shadow:0 10px 32px #7928ca40; }
+    .game-tile:focus-visible,.filter:focus-visible,.close-store:focus-visible { outline:3px solid var(--bright); outline-offset:3px; }
+    .game-tile[hidden] { display:none; }
+    .cover { height:148px; width:100%; display:block; overflow:hidden; border-bottom:1px solid var(--line); background:#160c24; }
+    .cover svg { width:100%; height:100%; display:block; }
+    .tile-body { padding:18px; display:flex; flex:1; flex-direction:column; gap:6px; }
+    .tile-name { font-size:23px; font-weight:800; color:#f0dcff; line-height:1.2; }
+    .tile-desc { color:var(--muted); font-size:14px; }
+    .tile-action { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--bright); font-size:13px; font-weight:800; margin-top:auto; padding-top:12px; }
+    .store-dialog { width:min(440px,calc(100% - 30px)); max-height:85vh; overflow:auto; color:#f6f0ff; border:1px solid #7746a3; border-radius:20px; padding:24px; background:linear-gradient(150deg,#27183c,#100b19); box-shadow:0 0 50px #9c43ff44; }
+    .store-dialog::backdrop { background:#05030bcc; backdrop-filter:blur(5px); }
+    .dialog-head { display:flex; align-items:start; justify-content:space-between; gap:12px; }
+    .close-store { cursor:pointer; color:var(--bright); background:#2c1944; border:1px solid #69408f; width:36px; height:36px; border-radius:50%; font-size:22px; line-height:1; }
+    .store-dialog p { color:var(--muted); font-size:14px; margin:8px 0 15px; }
+    .store-links { display:grid; gap:9px; }
+    .store-link,.store-unavailable { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border:1px solid #593679; border-radius:10px; background:#20132e; font-size:14px; font-weight:700; }
+    .store-link:hover { border-color:var(--purple); background:#321b4b; }
+    .store-unavailable { color:#9e92ad; font-weight:400; }
+    .store-unavailable small { text-align:right; }
+    @media(prefers-reduced-motion:reduce) { .game-tile { transition:none; } .game-tile:hover { transform:none; } }
+
   </style>
 </head>
 <body>
@@ -85,12 +120,12 @@
         <path d="M0 234H520" stroke="#d48aff" stroke-width="2"/>
       </svg>
     </section>
-    <section class="section" id="games"><div class="section-head"><h2>My Interests</h2><span class="index">01 / GAMES</span></div>
-      <div class="cards">
-        <article class="card"><div class="icon" aria-hidden="true">FF</div><h3>Free Fire</h3><p>Fast-paced survival matches, character combos, and squad clutches.</p></article>
-        <article class="card"><div class="icon" aria-hidden="true">≋</div><h3>COD Mobile</h3><p>Ranked multiplayer, tactical loadouts, and Battle Royale action.</p></article>
-        <article class="card"><div class="icon" aria-hidden="true">◇</div><h3>Roblox</h3><p>Creative obbies, simulators, minigames, and hanging out with friends.</p></article>
-      </div>
+    <section class="section" id="games"><div class="section-head"><h2>Game Library</h2><span class="index">01 / GAMES</span></div>
+      <p class="gallery-intro">Tap a game to choose your official store.</p>
+      <div class="filters" aria-label="Filter games by platform"><button type="button" class="filter" data-filter="all" aria-pressed="true">All games</button><button type="button" class="filter" data-filter="android" aria-pressed="false">Android</button><button type="button" class="filter" data-filter="ios" aria-pressed="false">iPhone / iPad</button><button type="button" class="filter" data-filter="windows" aria-pressed="false">Windows</button></div>
+      <div class="cards"><button type="button" class="game-tile" data-game="ff" data-platforms="android ios" aria-haspopup="dialog"><span class="cover" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ffbg" x2="1" y2="1"><stop stop-color="#31134e"/><stop offset="1" stop-color="#10081d"/></linearGradient><linearGradient id="ffneon" x2="1" y2="1"><stop stop-color="#f2c9ff"/><stop offset=".5" stop-color="#b755ff"/><stop offset="1" stop-color="#6525cb"/></linearGradient><pattern id="ffgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b96aff" stroke-opacity=".2"/></pattern></defs><path fill="url(#ffbg)" d="M0 0h360v150H0z"/><path fill="url(#ffgrid)" d="M0 0h360v150H0z"/><path d="M-20 135 115 0M245 150 385 10" stroke="#9c44ef" stroke-opacity=".35" stroke-width="2"/><circle cx="180" cy="75" r="62" fill="none" stroke="#ae58ff" stroke-opacity=".35" stroke-dasharray="3 6"/><circle cx="180" cy="75" r="50" fill="#a855f7" fill-opacity=".08" stroke="#b96aff" stroke-opacity=".5"/><path d="M187 17c6 31 30 38 30 68 0 24-16 40-38 40-23 0-39-16-39-38 0-17 10-33 25-45-2 15 3 23 9 28 4-18 8-35 13-53z" fill="url(#ffneon)"/><path d="M184 72c2 15 15 20 15 33 0 11-8 19-20 19-11 0-19-8-19-19 0-11 10-23 24-33z" fill="#34135b"/></svg></span><span class="tile-body"><span class="tile-name">Free Fire</span><span class="tile-desc">Fast-paced survival matches, character combos, and squad clutches.</span><span class="tile-action">Choose store <span aria-hidden="true">↗</span></span></span></button>
+<button type="button" class="game-tile" data-game="cod" data-platforms="android ios" aria-haspopup="dialog"><span class="cover" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="codbg" x2="1" y2="1"><stop stop-color="#31134e"/><stop offset="1" stop-color="#10081d"/></linearGradient><linearGradient id="codneon" x2="1" y2="1"><stop stop-color="#f2c9ff"/><stop offset=".5" stop-color="#b755ff"/><stop offset="1" stop-color="#6525cb"/></linearGradient><pattern id="codgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b96aff" stroke-opacity=".2"/></pattern></defs><path fill="url(#codbg)" d="M0 0h360v150H0z"/><path fill="url(#codgrid)" d="M0 0h360v150H0z"/><path d="M-20 135 115 0M245 150 385 10" stroke="#9c44ef" stroke-opacity=".35" stroke-width="2"/><circle cx="180" cy="75" r="62" fill="none" stroke="#ae58ff" stroke-opacity=".35" stroke-dasharray="3 6"/><circle cx="180" cy="75" r="50" fill="#a855f7" fill-opacity=".08" stroke="#b96aff" stroke-opacity=".5"/><g fill="none" stroke="url(#codneon)" stroke-width="5"><path d="m180 23 45 26v52l-45 26-45-26V49z"/><path d="m180 39 30 18v36l-30 18-30-18V57z"/><path d="m165 72 15 9 15-9"/></g></svg></span><span class="tile-body"><span class="tile-name">COD Mobile</span><span class="tile-desc">Ranked multiplayer, tactical loadouts, and Battle Royale action.</span><span class="tile-action">Choose store <span aria-hidden="true">↗</span></span></span></button>
+<button type="button" class="game-tile" data-game="rb" data-platforms="android ios windows" aria-haspopup="dialog"><span class="cover" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rbbg" x2="1" y2="1"><stop stop-color="#31134e"/><stop offset="1" stop-color="#10081d"/></linearGradient><linearGradient id="rbneon" x2="1" y2="1"><stop stop-color="#f2c9ff"/><stop offset=".5" stop-color="#b755ff"/><stop offset="1" stop-color="#6525cb"/></linearGradient><pattern id="rbgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b96aff" stroke-opacity=".2"/></pattern></defs><path fill="url(#rbbg)" d="M0 0h360v150H0z"/><path fill="url(#rbgrid)" d="M0 0h360v150H0z"/><path d="M-20 135 115 0M245 150 385 10" stroke="#9c44ef" stroke-opacity=".35" stroke-width="2"/><circle cx="180" cy="75" r="62" fill="none" stroke="#ae58ff" stroke-opacity=".35" stroke-dasharray="3 6"/><circle cx="180" cy="75" r="50" fill="#a855f7" fill-opacity=".08" stroke="#b96aff" stroke-opacity=".5"/><path d="m151 30 67 14-14 68-67-14zm17 25-5 28 28 6 6-28z" fill="url(#rbneon)" fill-rule="evenodd" stroke="#e5b7ff" stroke-width="1.5"/></svg></span><span class="tile-body"><span class="tile-name">Roblox</span><span class="tile-desc">Creative obbies, simulators, minigames, and hanging out with friends.</span><span class="tile-action">Choose store <span aria-hidden="true">↗</span></span></span></button></div><p id="filter-status" class="gallery-intro" role="status" hidden></p>
     </section>
     <section class="section" id="about"><div class="section-head"><h2>About Me</h2><span class="index">02 / ABOUT</span></div>
       <div class="about"><p>Welcome to DRAKE GAMING HUB! I play Free Fire, COD Mobile, and Roblox, and I am building this site as my gaming space.</p></div>
@@ -103,5 +138,58 @@
     </section>
   </main>
   <footer><div class="wrap">DRAKE GAMING HUB</div></footer>
+
+  <dialog class="store-dialog" id="store-dialog" aria-labelledby="store-title">
+    <div class="dialog-head"><h2 id="store-title">Choose a store</h2><button type="button" class="close-store" aria-label="Close store chooser">×</button></div>
+    <p>Choose an official store for your device. Availability can vary by region.</p>
+    <div class="store-links" id="store-links"></div>
+  </dialog>
+  <script>
+    const stores = {
+      ff: {name:'Free Fire', google:'https://play.google.com/store/apps/details?id=com.dts.freefireth', apple:'https://apps.apple.com/us/app/free-fire-winterlands/id1300146617'},
+      cod: {name:'COD Mobile', google:'https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter', apple:'https://apps.apple.com/us/app/call-of-duty-mobile/id1287282214'},
+      rb: {name:'Roblox', google:'https://play.google.com/store/apps/details?id=com.roblox.client', apple:'https://apps.apple.com/us/app/roblox/id431946152', windows:'https://apps.microsoft.com/detail/9pmf91n3lz3m'}
+    };
+    const dialog = document.getElementById('store-dialog');
+    let lastTile;
+    document.querySelectorAll('.game-tile').forEach(function(tile) {
+      tile.addEventListener('click', function() {
+        lastTile = tile;
+        const game = stores[tile.dataset.game];
+        document.getElementById('store-title').textContent = game.name;
+        const links = document.getElementById('store-links');
+        links.replaceChildren();
+        [['Google Play',game.google],['Apple App Store',game.apple],['Microsoft Store',game.windows]].forEach(function(item) {
+          const el = document.createElement(item[1] ? 'a' : 'div');
+          el.className = item[1] ? 'store-link' : 'store-unavailable';
+          if (item[1]) {
+            el.href = item[1]; el.target = '_blank'; el.rel = 'noopener noreferrer';
+            el.textContent = item[0] + '  ↗';
+          } else {
+            el.textContent = item[0];
+            const note = document.createElement('small'); note.textContent = 'No official Windows listing'; el.appendChild(note);
+          }
+          links.appendChild(el);
+        });
+        dialog.showModal();
+      });
+    });
+    document.querySelector('.close-store').addEventListener('click', function() { dialog.close(); });
+    dialog.addEventListener('close', function() { if (lastTile) lastTile.focus(); });
+    dialog.addEventListener('click', function(event) { if (event.target === dialog) { const r=dialog.getBoundingClientRect(); if (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) dialog.close(); } });
+    document.querySelectorAll('.filter').forEach(function(button) {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('.filter').forEach(function(b) { b.setAttribute('aria-pressed', String(b === button)); });
+        let count = 0;
+        document.querySelectorAll('.game-tile').forEach(function(tile) {
+          const show = button.dataset.filter === 'all' || tile.dataset.platforms.split(' ').includes(button.dataset.filter);
+          tile.hidden = !show; if (show) count++;
+        });
+        const status = document.getElementById('filter-status');
+        status.hidden = false; status.textContent = count + (count === 1 ? ' game' : ' games') + ' shown';
+      });
+    });
+  </script>
+
 </body>
 </html>
