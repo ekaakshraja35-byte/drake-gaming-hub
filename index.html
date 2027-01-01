@@ -102,12 +102,6 @@
     .card-site:hover { background:#321b4b; border-color:var(--purple); }
     .card-site span { margin-left:auto; }
     .card-ms { margin-bottom:8px; }
-  
-    /* Original landscape photo */
-    .hero { display:flex; flex-direction:column; align-items:stretch; min-height:0; clip-path:none; }
-    .hero-copy { padding:32px 40px 28px; }
-    .landscape-photo { display:block; width:100%; height:auto; }
-    @media(max-width:760px) { .hero-copy { padding:26px 24px 22px; } }
   </style>
 </head>
 <body>
@@ -122,7 +116,26 @@
         <p>Highlights, loadouts, and fun sessions across my favorite games.</p>
         <a class="cta" href="#games">Explore games <span aria-hidden="true">→</span></a>
       </div>
-      <img class="landscape-photo" src="./drake-original.jpg" alt="Drake Gaming Hub original landscape photo" fetchpriority="high" decoding="async">
+      <svg class="scene" viewBox="0 0 520 400" role="img" aria-label="Neon purple sun over a glowing digital landscape" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="halo"><stop stop-color="#c86aff" stop-opacity=".65"/><stop offset="1" stop-color="#7e22ce" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#f1ceff"/><stop offset=".45" stop-color="#bd54ff"/><stop offset="1" stop-color="#7026d6"/></linearGradient>
+          <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#cb72ff"/><stop offset="1" stop-color="#6927aa" stop-opacity=".35"/></linearGradient>
+          <clipPath id="disc"><circle cx="278" cy="153" r="92"/></clipPath>
+        </defs>
+        <ellipse cx="278" cy="155" rx="215" ry="174" fill="url(#halo)"/>
+        <g fill="#e4baff"><circle cx="69" cy="57" r="1.7"/><circle cx="130" cy="92" r="1"/><circle cx="424" cy="43" r="1.5"/><circle cx="471" cy="107" r="1.8"/><circle cx="373" cy="30" r="1"/><circle cx="52" cy="142" r="1"/></g>
+        <circle cx="278" cy="153" r="108" fill="none" stroke="#a855f7" stroke-opacity=".35" stroke-dasharray="2 7"/>
+        <circle cx="278" cy="153" r="99" fill="none" stroke="#ce86ff" stroke-opacity=".7"/>
+        <g clip-path="url(#disc)"><circle cx="278" cy="153" r="92" fill="url(#sun)"/>
+          <g stroke="#32134e" stroke-width="4"><path d="M180 177H375 M180 188H375 M180 201H375 M180 216H375 M180 234H375"/></g>
+        </g>
+        <path d="M0 233 46 205 69 214 117 160 148 196 175 186 214 232 245 217 278 234 328 217 359 183 381 197 416 151 467 209 489 199 520 225V400H0Z" fill="#150b27" stroke="#b65cff" stroke-width="2"/>
+        <g fill="none" stroke="#7e35bd" stroke-width="1.2" opacity=".8"><path d="M46 205 77 234 117 160 121 218 148 196 164 232 M359 183 369 227 416 151 409 219 467 209 448 236 M0 233 520 233"/></g>
+        <path d="M0 234H520V400H0Z" fill="#10091d" fill-opacity=".78"/>
+        <g fill="none" stroke="url(#fade)" stroke-width="1.25" opacity=".85"><path d="M0 239H520 M0 249H520 M0 263H520 M0 281H520 M0 306H520 M0 340H520 M0 385H520 M260 234 260 400 M239 234 202 400 M218 234 145 400 M197 234 88 400 M176 234 31 400 M155 234 0 367 M134 234 0 318 M281 234 318 400 M302 234 375 400 M323 234 432 400 M344 234 489 400 M365 234 520 367 M386 234 520 318"/></g>
+        <path d="M0 234H520" stroke="#d48aff" stroke-width="2"/>
+      </svg>
     </section>
     <section class="section" id="games"><div class="section-head"><h2>Game Library</h2><span class="index">01 / GAMES</span></div>
       <p class="gallery-intro">Tap a game for store options. Official websites are linked on each card.</p>
