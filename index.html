@@ -85,6 +85,8 @@
     .store-unavailable small { text-align:right; }
     @media(prefers-reduced-motion:reduce) { .game-tile { transition:none; } .game-tile:hover { transform:none; } }
 
+      .cover { position:relative; }
+    .cover:after { content:"INDIA"; position:absolute; top:10px; left:10px; color:#e7caff; background:#1c102cdd; border:1px solid #74459a; border-radius:20px; padding:3px 9px; font-size:10px; font-weight:800; letter-spacing:1px; }
   </style>
 </head>
 <body>
@@ -121,11 +123,11 @@
       </svg>
     </section>
     <section class="section" id="games"><div class="section-head"><h2>Game Library</h2><span class="index">01 / GAMES</span></div>
-      <p class="gallery-intro">Tap a game to choose your official store.</p>
-      <div class="filters" aria-label="Filter games by platform"><button type="button" class="filter" data-filter="all" aria-pressed="true">All games</button><button type="button" class="filter" data-filter="android" aria-pressed="false">Android</button><button type="button" class="filter" data-filter="ios" aria-pressed="false">iPhone / iPad</button><button type="button" class="filter" data-filter="windows" aria-pressed="false">Windows</button></div>
-      <div class="cards"><button type="button" class="game-tile" data-game="ff" data-platforms="android ios windows" aria-haspopup="dialog"><span class="cover" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ffbg" x2="1" y2="1"><stop stop-color="#31134e"/><stop offset="1" stop-color="#10081d"/></linearGradient><linearGradient id="ffneon" x2="1" y2="1"><stop stop-color="#f2c9ff"/><stop offset=".5" stop-color="#b755ff"/><stop offset="1" stop-color="#6525cb"/></linearGradient><pattern id="ffgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b96aff" stroke-opacity=".2"/></pattern></defs><path fill="url(#ffbg)" d="M0 0h360v150H0z"/><path fill="url(#ffgrid)" d="M0 0h360v150H0z"/><path d="M-20 135 115 0M245 150 385 10" stroke="#9c44ef" stroke-opacity=".35" stroke-width="2"/><circle cx="180" cy="75" r="62" fill="none" stroke="#ae58ff" stroke-opacity=".35" stroke-dasharray="3 6"/><circle cx="180" cy="75" r="50" fill="#a855f7" fill-opacity=".08" stroke="#b96aff" stroke-opacity=".5"/><path d="M187 17c6 31 30 38 30 68 0 24-16 40-38 40-23 0-39-16-39-38 0-17 10-33 25-45-2 15 3 23 9 28 4-18 8-35 13-53z" fill="url(#ffneon)"/><path d="M184 72c2 15 15 20 15 33 0 11-8 19-20 19-11 0-19-8-19-19 0-11 10-23 24-33z" fill="#34135b"/></svg></span><span class="tile-body"><span class="tile-name">Free Fire MAX</span><span class="tile-desc">Fast-paced survival matches, character combos, and squad clutches.</span><span class="tile-action">Choose store <span aria-hidden="true">↗</span></span></span></button>
+      <p class="gallery-intro">India • Tap a game to see its available India store links.</p>
+      <div class="filters" aria-label="Filter games by platform"><button type="button" class="filter" data-filter="all" aria-pressed="true">All games</button><button type="button" class="filter" data-filter="android" aria-pressed="false">Android</button><button type="button" class="filter" data-filter="ios" aria-pressed="false">iPhone / iPad</button></div>
+      <div class="cards"><button type="button" class="game-tile" data-game="ff" data-platforms="android" aria-haspopup="dialog"><span class="cover" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ffbg" x2="1" y2="1"><stop stop-color="#31134e"/><stop offset="1" stop-color="#10081d"/></linearGradient><linearGradient id="ffneon" x2="1" y2="1"><stop stop-color="#f2c9ff"/><stop offset=".5" stop-color="#b755ff"/><stop offset="1" stop-color="#6525cb"/></linearGradient><pattern id="ffgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b96aff" stroke-opacity=".2"/></pattern></defs><path fill="url(#ffbg)" d="M0 0h360v150H0z"/><path fill="url(#ffgrid)" d="M0 0h360v150H0z"/><path d="M-20 135 115 0M245 150 385 10" stroke="#9c44ef" stroke-opacity=".35" stroke-width="2"/><circle cx="180" cy="75" r="62" fill="none" stroke="#ae58ff" stroke-opacity=".35" stroke-dasharray="3 6"/><circle cx="180" cy="75" r="50" fill="#a855f7" fill-opacity=".08" stroke="#b96aff" stroke-opacity=".5"/><path d="M187 17c6 31 30 38 30 68 0 24-16 40-38 40-23 0-39-16-39-38 0-17 10-33 25-45-2 15 3 23 9 28 4-18 8-35 13-53z" fill="url(#ffneon)"/><path d="M184 72c2 15 15 20 15 33 0 11-8 19-20 19-11 0-19-8-19-19 0-11 10-23 24-33z" fill="#34135b"/></svg></span><span class="tile-body"><span class="tile-name">Free Fire MAX</span><span class="tile-desc">Fast-paced survival matches, character combos, and squad clutches.</span><span class="tile-action">India stores <span aria-hidden="true">↗</span></span></span></button>
 <button type="button" class="game-tile" data-game="cod" data-platforms="android ios" aria-haspopup="dialog"><span class="cover" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="codbg" x2="1" y2="1"><stop stop-color="#31134e"/><stop offset="1" stop-color="#10081d"/></linearGradient><linearGradient id="codneon" x2="1" y2="1"><stop stop-color="#f2c9ff"/><stop offset=".5" stop-color="#b755ff"/><stop offset="1" stop-color="#6525cb"/></linearGradient><pattern id="codgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b96aff" stroke-opacity=".2"/></pattern></defs><path fill="url(#codbg)" d="M0 0h360v150H0z"/><path fill="url(#codgrid)" d="M0 0h360v150H0z"/><path d="M-20 135 115 0M245 150 385 10" stroke="#9c44ef" stroke-opacity=".35" stroke-width="2"/><circle cx="180" cy="75" r="62" fill="none" stroke="#ae58ff" stroke-opacity=".35" stroke-dasharray="3 6"/><circle cx="180" cy="75" r="50" fill="#a855f7" fill-opacity=".08" stroke="#b96aff" stroke-opacity=".5"/><g fill="none" stroke="url(#codneon)" stroke-width="5"><path d="m180 23 45 26v52l-45 26-45-26V49z"/><path d="m180 39 30 18v36l-30 18-30-18V57z"/><path d="m165 72 15 9 15-9"/></g></svg></span><span class="tile-body"><span class="tile-name">COD Mobile</span><span class="tile-desc">Ranked multiplayer, tactical loadouts, and Battle Royale action.</span><span class="tile-action">Choose store <span aria-hidden="true">↗</span></span></span></button>
-<button type="button" class="game-tile" data-game="rb" data-platforms="android ios windows" aria-haspopup="dialog"><span class="cover" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rbbg" x2="1" y2="1"><stop stop-color="#31134e"/><stop offset="1" stop-color="#10081d"/></linearGradient><linearGradient id="rbneon" x2="1" y2="1"><stop stop-color="#f2c9ff"/><stop offset=".5" stop-color="#b755ff"/><stop offset="1" stop-color="#6525cb"/></linearGradient><pattern id="rbgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b96aff" stroke-opacity=".2"/></pattern></defs><path fill="url(#rbbg)" d="M0 0h360v150H0z"/><path fill="url(#rbgrid)" d="M0 0h360v150H0z"/><path d="M-20 135 115 0M245 150 385 10" stroke="#9c44ef" stroke-opacity=".35" stroke-width="2"/><circle cx="180" cy="75" r="62" fill="none" stroke="#ae58ff" stroke-opacity=".35" stroke-dasharray="3 6"/><circle cx="180" cy="75" r="50" fill="#a855f7" fill-opacity=".08" stroke="#b96aff" stroke-opacity=".5"/><path d="m151 30 67 14-14 68-67-14zm17 25-5 28 28 6 6-28z" fill="url(#rbneon)" fill-rule="evenodd" stroke="#e5b7ff" stroke-width="1.5"/></svg></span><span class="tile-body"><span class="tile-name">Roblox</span><span class="tile-desc">Creative obbies, simulators, minigames, and hanging out with friends.</span><span class="tile-action">Choose store <span aria-hidden="true">↗</span></span></span></button></div><p id="filter-status" class="gallery-intro" role="status" hidden></p>
+<button type="button" class="game-tile" data-game="rb" data-platforms="android ios" aria-haspopup="dialog"><span class="cover" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rbbg" x2="1" y2="1"><stop stop-color="#31134e"/><stop offset="1" stop-color="#10081d"/></linearGradient><linearGradient id="rbneon" x2="1" y2="1"><stop stop-color="#f2c9ff"/><stop offset=".5" stop-color="#b755ff"/><stop offset="1" stop-color="#6525cb"/></linearGradient><pattern id="rbgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b96aff" stroke-opacity=".2"/></pattern></defs><path fill="url(#rbbg)" d="M0 0h360v150H0z"/><path fill="url(#rbgrid)" d="M0 0h360v150H0z"/><path d="M-20 135 115 0M245 150 385 10" stroke="#9c44ef" stroke-opacity=".35" stroke-width="2"/><circle cx="180" cy="75" r="62" fill="none" stroke="#ae58ff" stroke-opacity=".35" stroke-dasharray="3 6"/><circle cx="180" cy="75" r="50" fill="#a855f7" fill-opacity=".08" stroke="#b96aff" stroke-opacity=".5"/><path d="m151 30 67 14-14 68-67-14zm17 25-5 28 28 6 6-28z" fill="url(#rbneon)" fill-rule="evenodd" stroke="#e5b7ff" stroke-width="1.5"/></svg></span><span class="tile-body"><span class="tile-name">Roblox</span><span class="tile-desc">Creative obbies, simulators, minigames, and hanging out with friends.</span><span class="tile-action">Choose store <span aria-hidden="true">↗</span></span></span></button></div><p id="filter-status" class="gallery-intro" role="status" hidden></p>
     </section>
     <section class="section" id="about"><div class="section-head"><h2>About Me</h2><span class="index">02 / ABOUT</span></div>
       <div class="about"><p>Welcome to DRAKE GAMING HUB! I play Free Fire MAX, COD Mobile, and Roblox, and I am building this site as my gaming space.</p></div>
@@ -141,14 +143,14 @@
 
   <dialog class="store-dialog" id="store-dialog" aria-labelledby="store-title">
     <div class="dialog-head"><h2 id="store-title">Choose a store</h2><button type="button" class="close-store" aria-label="Close store chooser">×</button></div>
-    <p>Choose a store for your device and region. For India, select the India option.</p>
+    <p>India store links for this game. In-game servers are managed by the game.</p>
     <div class="store-links" id="store-links"></div>
   </dialog>
   <script>
     const stores = {
-      ff: {name:'Free Fire MAX', google:'https://play.google.com/store/apps/details?hl=en&id=com.dts.freefiremax', apple:'https://apps.apple.com/us/app/free-fire-max/id1480516829'},
-      cod: {name:'COD Mobile', google:'https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter', apple:'https://apps.apple.com/us/app/call-of-duty-mobile/id1287282214'},
-      rb: {name:'Roblox', google:'https://play.google.com/store/apps/details?id=com.roblox.client', apple:'https://apps.apple.com/us/app/roblox/id431946152', windows:'https://apps.microsoft.com/detail/9pmf91n3lz3m'}
+      ff: {name:'Free Fire MAX', options:[['Google Play (India)','https://play.google.com/store/apps/details?gl=IN&hl=en&id=com.dts.freefiremax']]},
+      cod: {name:'COD Mobile', options:[['Google Play (India)','https://play.google.com/store/apps/details?gl=IN&hl=en&id=com.activision.callofduty.shooter'],['Apple App Store (India)','https://apps.apple.com/in/app/call-of-duty-mobile/id1287282214']]},
+      rb: {name:'Roblox', options:[['Google Play (India)','https://play.google.com/store/apps/details?gl=IN&hl=en&id=com.roblox.client'],['Apple App Store (India)','https://apps.apple.com/in/app/roblox/id431946152']]}
     };
     const dialog = document.getElementById('store-dialog');
     let lastTile;
@@ -159,25 +161,10 @@
         document.getElementById('store-title').textContent = game.name;
         const links = document.getElementById('store-links');
         links.replaceChildren();
-        const options = tile.dataset.game === 'ff' ? [
-          ['Google Play (India)', 'https://play.google.com/store/apps/details?gl=IN&hl=en&id=com.dts.freefiremax'],
-          ['Google Play (other regions)', 'https://play.google.com/store/apps/details?hl=en&id=com.dts.freefiremax'],
-          ['Apple App Store', 'https://apps.apple.com/us/app/free-fire-max/id1480516829'],
-          ['Google Play Games (PC)', 'https://play.google.com/pc-store/games/details?id=com.dts.freefiremax'],
-          ['Microsoft Store', null],
-          ['Garena official website', 'https://ff.garena.com/en/']
-        ] : [['Google Play',game.google],['Apple App Store',game.apple],['Microsoft Store',game.windows]];
-        options.forEach(function(item) {
-          const el = document.createElement(item[1] ? 'a' : 'div');
-          el.className = item[1] ? 'store-link' : 'store-unavailable';
-          if (item[1]) {
-            el.href = item[1]; el.target = '_blank'; el.rel = 'noopener noreferrer';
-            el.textContent = item[0] + '  ↗';
-          } else {
-            el.textContent = item[0];
-            const note = document.createElement('small'); note.textContent = 'No official Microsoft Store listing'; el.appendChild(note);
-          }
-          links.appendChild(el);
+        game.options.forEach(function(item) {
+          const link = document.createElement('a');
+          link.className = 'store-link'; link.href = item[1]; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          link.textContent = item[0] + '  ↗'; links.appendChild(link);
         });
         dialog.showModal();
       });
